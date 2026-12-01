@@ -14,6 +14,10 @@ import re
 from datetime import datetime
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
+
+# PREVIEW = True hides every page from search engines, so a demo copy can't
+# compete with Gary's live site on Google. Set it to False before launch.
+PREVIEW = True
 SITE = "https://unlockhomewithgary.com"
 
 # ---------------------------------------------------------------- facts
@@ -160,7 +164,7 @@ def write(path, title, desc, body, schema=False, extra_head=""):
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{html.escape(title)}</title>
   <meta name="description" content="{html.escape(desc)}">
-  <link rel="canonical" href="{canon}">
+  <link rel="canonical" href="{canon}">{'<meta name="robots" content="noindex, nofollow">' if PREVIEW else ''}
   <meta property="og:title" content="{html.escape(title)}">
   <meta property="og:description" content="{html.escape(desc)}">
   <meta property="og:url" content="{canon}">
@@ -1183,7 +1187,10 @@ with open(os.path.join(ROOT, "sitemap.xml"), "w") as f:
         f.write(f"  <url><loc>{SITE}{p}</loc></url>\n")
     f.write("</urlset>\n")
 with open(os.path.join(ROOT, "robots.txt"), "w") as f:
-    f.write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
+    if PREVIEW:
+        f.write("User-agent: *\nDisallow: /\n")
+    else:
+        f.write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
 
 write("/404/", "Page not found | Gary Rollins II", "Page not found.",
       page_hero("404", "We couldn't find that page", "It may have moved. Try one of these instead.",
