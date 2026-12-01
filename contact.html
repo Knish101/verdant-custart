@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Gary Rollins | Unlock Home with Gary</title>
+  <meta name="description" content="Contact Gary Rollins to talk about buying or selling a home. Call, email or send a message.">
+  <link rel="icon" href="favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav">
+    <a class="logo" href="index.html"><span class="logo-mark">⌂</span>Unlock Home with Gary</a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">☰</button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Home</a></li><li><a href="about-gary-rollins.html">About Gary</a></li><li><a href="buyers.html">Buy</a></li><li><a href="sellers.html">Sell</a></li><li><a href="testimonials.html">Reviews</a></li>
+      <li><a class="btn" href="contact.html">Let's talk</a></li>
+    </ul>
+  </div>
+</header>
+<main>
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">Contact</span>
+    <h1>Let's talk about your move.</h1>
+    <p class="lead">No pressure and no obligation. Tell me a little about what you're planning and I'll get back to you, usually the same day.</p>
+  </div>
+</section>
+<section>
+  <div class="container grid-2">
+    <div>
+      <ul class="contact-list">
+        <li><span class="icon">📞</span><div><strong>Call or text</strong><span class="ph">[Phone]</span></div></li>
+        <li><span class="icon">✉️</span><div><strong>Email</strong><span class="ph">[Email]</span></div></li>
+        <li><span class="icon">📍</span><div><strong>Office</strong><span class="ph">[Office address]</span><br><span class="ph">[Brokerage]</span></div></li>
+        <li><span class="icon">🕒</span><div><strong>Availability</strong><span class="ph">[Hours]</span></div></li>
+      </ul>
+    </div>
+    <div class="card">
+      <form name="contact" method="POST" data-netlify="true">
+        <input type="hidden" name="form-name" value="contact">
+        <div class="form-row">
+          <div><label for="c-name">Name</label><input id="c-name" name="name" required></div>
+          <div><label for="c-phone">Phone</label><input id="c-phone" name="phone" type="tel"></div>
+        </div>
+        <div><label for="c-email">Email</label><input id="c-email" name="email" type="email" required></div>
+        <div><label for="c-interest">I'm interested in</label>
+          <select id="c-interest" name="interest"><option value="buying">Buying a home</option><option value="selling">Selling a home</option><option value="both">Buying and selling</option><option value="other">Something else</option></select></div>
+        <div><label for="c-msg">Message</label><textarea id="c-msg" name="message" placeholder="Tell me about your timeline, budget, or questions..."></textarea></div>
+        <button class="btn" type="submit">Send message</button>
+        <p class="form-note">Your information stays private and is never shared.</p>
+        <div class="form-success">Thanks for reaching out! Gary will get back to you soon.</div>
+      </form>
+    </div>
+  </div>
+</section>
+<script>
+  (function () {
+    var i = new URLSearchParams(location.search).get('interest');
+    if (i) document.getElementById('c-interest').value = i;
+  })();
+</script>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="logo" href="index.html"><span class="logo-mark">⌂</span>Unlock Home with Gary</a>
+        <p>Gary Rollins helps buyers and sellers across <span class="ph">[Service area]</span> move with confidence: clear advice, honest numbers, and someone in your corner from first call to closing.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="about-gary-rollins.html">About Gary</a></li>
+          <li><a href="buyers.html">Buying a home</a></li>
+          <li><a href="sellers.html">Selling a home</a></li>
+          <li><a href="testimonials.html">Client reviews</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Get in touch</h4>
+        <ul>
+          <li>📞 <span class="ph">[Phone]</span></li>
+          <li>✉️ <span class="ph">[Email]</span></li>
+          <li>📍 <span class="ph">[Office address]</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year></span> Gary Rollins · <span class="ph">[Brokerage]</span> · License <span class="ph">[#]</span></span>
+      <span>Equal Housing Opportunity</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

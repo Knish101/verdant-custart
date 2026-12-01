@@ -1,56 +1,144 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <title>StatInk Generator</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="icon" href="favicon.ico" />
-  <style>
-    body { font-family: 'Segoe UI', sans-serif; background: #f3f4f6; margin: 0; padding: 2rem; color: #1f2937; }
-    h1 { color: #3b82f6; }
-    input, button, textarea {
-      display: block; width: 100%; margin-top: 1rem; padding: 1rem;
-      font-size: 1rem; border-radius: 8px; border: 1px solid #ccc;
-    }
-    button {
-      background: #2563eb; color: white; border: none;
-      cursor: pointer; margin-top: 1rem;
-    }
-    button:hover { background: #1e40af; }
-    #output {
-      margin-top: 2rem; padding: 1rem; background: white; border-radius: 8px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.1); white-space: pre-wrap;
-    }
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gary Rollins | Unlock Home with Gary</title>
+  <meta name="description" content="Gary Rollins is a real estate agent helping buyers and sellers find, price and close on the right home.">
+  <link rel="icon" href="favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
+<header class="site-header">
+  <div class="container nav">
+    <a class="logo" href="index.html"><span class="logo-mark">⌂</span>Unlock Home with Gary</a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">☰</button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html" aria-current="page">Home</a></li><li><a href="about-gary-rollins.html">About Gary</a></li><li><a href="buyers.html">Buy</a></li><li><a href="sellers.html">Sell</a></li><li><a href="testimonials.html">Reviews</a></li>
+      <li><a class="btn" href="contact.html">Let's talk</a></li>
+    </ul>
+  </div>
+</header>
+<main>
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow">Real estate in <span class="ph">[Service area]</span></span>
+      <h1>The right home starts with the right guide.</h1>
+      <p class="lead">I'm Gary Rollins. I help people buy and sell homes with less stress and fewer surprises, so you can focus on the life you're moving toward, not the paperwork in the way.</p>
+      <div class="btn-row">
+        <a class="btn" href="contact.html">Start a conversation</a>
+        <a class="btn btn-outline" href="sellers.html#value">What's my home worth?</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong><span class="ph">[#]</span></strong><span>Years in real estate</span></div>
+        <div class="stat"><strong><span class="ph">[#]</span></strong><span>Families helped home</span></div>
+        <div class="stat"><strong><span class="ph">[#]</span></strong><span>Five-star reviews</span></div>
+      </div>
+    </div>
+    <div class="hero-photo"><span><span class="ph">[Gary's headshot]</span></span></div>
+  </div>
+</section>
 
-<h1>📡 StatInk: Real-Time Content Generator</h1>
-<p>Type in a topic and get AI-powered content using live data from the web.</p>
+<section class="section-alt">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow">How I can help</span>
+      <h2>One agent. Every step covered.</h2>
+      <p class="lead center">From the first showing to handing over the keys, you get one point of contact who knows your goals and keeps everything moving.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card"><div class="icon">🔑</div><h3>Buying a home</h3><p>Find the right place at the right price, with a clear plan, sharp negotiation and no pressure.</p><a class="more" href="buyers.html">The buyer's journey →</a></div>
+      <div class="card"><div class="icon">🏡</div><h3>Selling a home</h3><p>Smart pricing, standout marketing and steady guidance to get you the strongest offer.</p><a class="more" href="sellers.html">How I sell homes →</a></div>
+      <div class="card"><div class="icon">📈</div><h3>Free home valuation</h3><p>Get an honest, data-backed estimate of what your home could sell for in today's market.</p><a class="more" href="sellers.html#value">Request a valuation →</a></div>
+    </div>
+  </div>
+</section>
 
-<input type="text" id="topicInput" placeholder="Enter a topic (e.g., AI trends 2025)" />
-<button onclick="generateContent()">Generate</button>
+<section>
+  <div class="container grid-2">
+    <div class="hero-photo" style="aspect-ratio:1/1"><span><span class="ph">[Photo of Gary with clients or in the community]</span></span></div>
+    <div>
+      <span class="eyebrow">Meet Gary</span>
+      <h2>Local knowledge. Straight answers. Real care.</h2>
+      <p><span class="ph">[Short version of Gary's story from the current About page: background, how long he's lived and worked in the area, what got him into real estate.]</span></p>
+      <p>What clients notice first is how much I listen. Before we look at a single house or set a single price, I want to understand what you need and why. Then I'll tell you the truth about the market, even when it isn't what you hoped to hear.</p>
+      <a class="btn btn-outline" href="about-gary-rollins.html">Read Gary's story</a>
+    </div>
+  </div>
+</section>
 
-<div id="output"></div>
-
-<script>
-async function generateContent() {
-  const topic = document.getElementById("topicInput").value;
-  if (!topic) return alert("Please enter a topic.");
-
-  const output = document.getElementById("output");
-  output.innerHTML = "⏳ Fetching real-time data and generating content...";
-
-  try {
-    const response = await fetch(`/.netlify/functions/generate?topic=${encodeURIComponent(topic)}`);
-    const data = await response.json();
-    output.innerHTML = data.content || "❌ Could not generate content.";
-  } catch (err) {
-    output.innerHTML = "⚠️ Error fetching content. Try again later.";
-  }
-}
-</script>
-
+<section class="section-alt">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow">Client stories</span>
+      <h2>What working with Gary feels like</h2>
+    </div>
+    <div class="grid-3">
+      <figure class="quote">
+  <div class="stars">★★★★★</div>
+  <blockquote><span class="ph">[Client testimonial 1: paste the exact words from the current site]</span></blockquote>
+  <cite><span class="ph">[Client name]</span><small><span class="ph">[Bought / Sold in neighborhood]</span></small></cite>
+</figure><figure class="quote">
+  <div class="stars">★★★★★</div>
+  <blockquote><span class="ph">[Client testimonial 2: paste the exact words from the current site]</span></blockquote>
+  <cite><span class="ph">[Client name]</span><small><span class="ph">[Bought / Sold in neighborhood]</span></small></cite>
+</figure><figure class="quote">
+  <div class="stars">★★★★★</div>
+  <blockquote><span class="ph">[Client testimonial 3: paste the exact words from the current site]</span></blockquote>
+  <cite><span class="ph">[Client name]</span><small><span class="ph">[Bought / Sold in neighborhood]</span></small></cite>
+</figure>
+    </div>
+    <p class="center" style="margin-top:32px"><a class="btn btn-outline" href="testimonials.html">Read more reviews</a></p>
+  </div>
+</section>
+<section class="cta-band">
+  <div class="container cta-inner">
+    <div>
+      <h2>Ready to take the next step?</h2>
+      <p>Whether you're buying, selling, or just curious what your home is worth, a 15-minute conversation is a great place to start.</p>
+    </div>
+    <div class="btn-row" style="margin:0">
+      <a class="btn btn-light" href="contact.html">Book a free consultation</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="logo" href="index.html"><span class="logo-mark">⌂</span>Unlock Home with Gary</a>
+        <p>Gary Rollins helps buyers and sellers across <span class="ph">[Service area]</span> move with confidence: clear advice, honest numbers, and someone in your corner from first call to closing.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="about-gary-rollins.html">About Gary</a></li>
+          <li><a href="buyers.html">Buying a home</a></li>
+          <li><a href="sellers.html">Selling a home</a></li>
+          <li><a href="testimonials.html">Client reviews</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Get in touch</h4>
+        <ul>
+          <li>📞 <span class="ph">[Phone]</span></li>
+          <li>✉️ <span class="ph">[Email]</span></li>
+          <li>📍 <span class="ph">[Office address]</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year></span> Gary Rollins · <span class="ph">[Brokerage]</span> · License <span class="ph">[#]</span></span>
+      <span>Equal Housing Opportunity</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
 </body>
 </html>
