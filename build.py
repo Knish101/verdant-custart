@@ -4,8 +4,8 @@
 Run from the repository root:   python3 build.py
 
 Every page is written to <slug>/index.html so the URLs match the original
-WordPress site (e.g. /about-gary-rollins/). Blog posts come from
-data/posts.json and keep their original /YYYY/MM/DD/slug/ addresses.
+WordPress site (e.g. /about-gary-rollins/). The blog is not part of
+this build: blog links point to the existing posts on unlockhomewithgary.com.
 """
 import html
 import json
@@ -183,6 +183,8 @@ def write(path, title, desc, body, schema=False, extra_head=""):
 </html>
 """
     from urllib.parse import unquote
+    # The blog stays on the existing site: send blog links there untouched.
+    doc = re.sub(r'href=(["\'])/(central-nj-real-estate-blog/|20\d\d/)', r'href=\1' + SITE + r'/\2', doc)
     out = os.path.join(ROOT, unquote(path.strip("/")), "index.html") if path != "/" else os.path.join(ROOT, "index.html")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, "w", encoding="utf-8") as f:
@@ -1045,10 +1047,12 @@ write("/home-staging/", "Home Staging in Edison, Metuchen & Central NJ | Gary Ro
 {cta('Prepare your home for its next chapter', "You don't need to know where every piece belongs before we start. That's what we'll work out together. Request a standalone staging consultation, or book a free 15-minute call about listing with complimentary staging.")}""")
 
 # ---------------------------------------------------------------- Listings
-FEAT = [p for p in json.load(open(os.path.join(ROOT, "data", "posts.json"), encoding="utf-8")) if 1433 in p["categories"]]
-feat_html = "".join(
-    f'<a class="link-tile" href="{p["link"].replace(SITE, "")}">{html.unescape(re.sub("<[^>]+>", "", p["title"]["rendered"]))}<small>Read the featured listing →</small></a>'
-    for p in FEAT)
+FEAT = [
+    ("/2026/11/09/edison-most-affordable-homes-of-october-2026/", "Edison: Most Affordable Homes of October 2026"),
+    ("/2026/10/06/imagine-a-stunning-renovated-colonial-with-a-chef-kitchen-spa-master-suite-hot-tub-deck-flexible-basement-all-on-a-quiet-corner-lot-with-simple-highway-and-train-connections-nearby/",
+     "A renovated colonial with a chef's kitchen, spa master suite and hot tub deck"),
+]
+feat_html = "".join(f'<a class="link-tile" href="{h}">{t}<small>Read the featured listing →</small></a>' for h, t in FEAT)
 write("/listings/", "Featured Homes & Listings in Central NJ | Gary Rollins II",
       "Featured homes and listings from Gary Rollins II, Weichert Realtors, in Central New Jersey. Ask about any property or request a private showing.",
       page_hero("Featured homes", "Featured homes in Central New Jersey",
@@ -1170,112 +1174,6 @@ write("/contact/", "Contact Gary Rollins II | Central NJ Realtor | Weichert Real
   </div>
 </section>""")
 
-# ================================================================ BLOG
-CATS = {1428: "Buying in New Jersey", 1429: "Choosing a Real Estate Agent", 1434: "Community & Lifestyle",
-        1433: "Featured Listings", 1430: "Market Updates", 1432: "Mortgages & Financing",
-        1431: "New Jersey Towns & Relocation", 1427: "Selling in Central NJ", 1365: "Technology and Homes",
-        1: "General"}
-REDIRECTS = {
-    "/560-2/": "/listing-agent-edison-metuchen-nj/",
-    "/2026/07/04/how-to-sell-a-house-fast-in-new-jersey/": "/2026/11/01/how-to-sell-a-house-fast-in-new-jersey/",
-}
-BLOG_IMG_DIR = os.path.join(ROOT, "assets", "blog")
-
-
-def local_img(url):
-    """Map an original WordPress image URL to its downloaded copy in /assets/blog/."""
-    url = html.unescape(url or "")
-    m = re.search(r"wp-content/uploads/([^?\"']+)", url)
-    if not m:
-        return None
-    base = os.path.splitext(m.group(1).replace("/", "-"))[0] + ".jpg"
-    return "/assets/blog/" + base if os.path.exists(os.path.join(BLOG_IMG_DIR, base)) else None
-
-
-def _swap_img(m):
-    tag = m.group(0)
-    src = local_img(m.group(1))
-    if not src:
-        return ""
-    alt = re.search(r'alt="([^"]*)"', tag)
-    return f'<img src="{src}" alt="{alt.group(1) if alt else ""}" loading="lazy">'
-
-
-def clean_content(c):
-    c = re.sub(r'<img[^>]*?src="([^"]+)"[^>]*>', _swap_img, c)
-    c = re.sub(r'https?://(?:www\.)?unlockhomewithgary\.com(?=/)', "", c)
-    c = re.sub(r'\s(?:class|style|data-[\w-]+|srcset|sizes|decoding|fetchpriority)="[^"]*"', "", c)
-    c = re.sub(r"<p>\s*</p>", "", c)
-    # The original pages had broken WhatsApp links
-    c = c.replace("https://wa.me1", "https://wa.me/1")
-    # Old WordPress addresses that redirect on the original site
-    for old, new in REDIRECTS.items():
-        c = c.replace(f'href="{old}"', f'href="{new}"')
-    return c
-
-
-def text(s):
-    return html.unescape(re.sub(r"<[^>]+>", "", s or "")).strip()
-
-
-posts = json.load(open(os.path.join(ROOT, "data", "posts.json"), encoding="utf-8"))
-cards_html = []
-used = set()
-for p in posts:
-    path = p["link"].replace(SITE, "")
-    title = text(p["title"]["rendered"])
-    excerpt = text(p["excerpt"]["rendered"])
-    excerpt = re.sub(r"\s*\[(?:…|&hellip;|\.\.\.)\]\s*$", "…", excerpt)
-    date = datetime.fromisoformat(p["date"])
-    datestr = date.strftime("%B %-d, %Y")
-    cats = [c for c in p["categories"] if c in CATS]
-    catname = CATS[cats[0]] if cats else "General"
-    used.update(cats or [1])
-    img = local_img(p.get("jetpack_featured_media_url"))
-    body = clean_content(p["content"]["rendered"])
-    hero_img = f'<img class="post-hero-img" src="{img}" alt="">' if img else ""
-    write(path, f"{title} | Gary Rollins II", excerpt[:300] or title,
-          f"""<section style="padding-top:56px">
-  <div class="container">
-    <div class="article">
-      <p class="meta"><a href="/central-nj-real-estate-blog/">Blog</a> · <span class="cat">{html.escape(catname)}</span> · {datestr}</p>
-      <h1>{html.escape(title)}</h1>
-      {hero_img}
-      <div class="prose">{body}</div>
-      <div class="author-box">
-        <img src="{HEADSHOT}" alt="Gary Rollins II">
-        <div>
-          <strong>Gary Rollins II · Weichert Realtors</strong>
-          <p>Full-time Realtor helping buyers and sellers in Edison, Metuchen, South Plainfield, Piscataway and Central New Jersey.</p>
-          <div class="btn-row" style="margin:0">{btn('/contact/', 'Ask Gary a question')}{btn(TEL, 'Call ' + PHONE, 'btn-outline')}</div>
-        </div>
-      </div>
-      <p style="margin-top:32px"><a href="/central-nj-real-estate-blog/">← Back to all articles</a></p>
-    </div>
-  </div>
-</section>""", extra_head=f'\n  <meta property="article:published_time" content="{p["date"]}">')
-    cards_html.append(
-        f'<a class="post-card" href="{path}" data-cats="{" ".join(str(c) for c in (cats or [1]))}">'
-        + (f'<img src="{img}" alt="" loading="lazy">' if img else '<div class="post-fallback" aria-hidden="true">⌂</div>')
-        + f'<div class="body"><span class="meta"><span class="cat">{html.escape(catname)}</span> · {date.strftime("%b %-d, %Y")}</span>'
-        + f'<h3>{html.escape(title)}</h3><p>{html.escape(excerpt[:170])}{"…" if len(excerpt) > 170 else ""}</p></div></a>')
-
-chips = '<button class="chip" data-filter="all" aria-pressed="true">All</button>' + "".join(
-    f'<button class="chip" data-filter="{cid}" aria-pressed="false">{html.escape(name)}</button>'
-    for cid, name in CATS.items() if cid in used)
-write("/central-nj-real-estate-blog/", "Central NJ Real Estate Blog | Gary Rollins II | Weichert Realtors",
-      "Central New Jersey real estate advice from Gary Rollins II: buying and selling guides, Edison market updates, mortgages, towns and relocation.",
-      page_hero("Blog", "Central NJ real estate blog",
-                "Practical guides on buying and selling in New Jersey, Edison and Middlesex County market updates, financing basics and town-by-town insight.") + f"""
-<section>
-  <div class="container">
-    <div class="filters" role="group" aria-label="Filter by topic">{chips}</div>
-    <p class="meta" style="margin-bottom:20px"><span id="post-count">{len(posts)}</span> articles</p>
-    <div class="post-grid">{''.join(cards_html)}</div>
-  </div>
-</section>
-{cta()}""")
-
 # ---------------------------------------------------------------- sitemap & 404
 with open(os.path.join(ROOT, "sitemap.xml"), "w") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
@@ -1284,9 +1182,6 @@ with open(os.path.join(ROOT, "sitemap.xml"), "w") as f:
             continue
         f.write(f"  <url><loc>{SITE}{p}</loc></url>\n")
     f.write("</urlset>\n")
-with open(os.path.join(ROOT, "_redirects"), "w") as f:
-    for old, new in REDIRECTS.items():
-        f.write(f"{old} {new} 301\n")
 with open(os.path.join(ROOT, "robots.txt"), "w") as f:
     f.write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
 
@@ -1297,4 +1192,4 @@ write("/404/", "Page not found | Gary Rollins II", "Page not found.",
 os.replace(os.path.join(ROOT, "404", "index.html"), os.path.join(ROOT, "404.html"))
 os.rmdir(os.path.join(ROOT, "404"))
 
-print(f"Built {len(PAGES)} pages ({len(posts)} blog posts).")
+print(f"Built {len(PAGES)} pages.")
